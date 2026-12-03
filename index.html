@@ -66,6 +66,16 @@ body{margin:0;min-height:100%;font:16px/1.5 var(--mono);color:var(--marron);back
 .c1{left:-26px;transform:rotate(-38deg)}.c2{right:-26px;transform:rotate(38deg)}
 .rec{position:absolute;z-index:0;transform:rotate(var(--r));filter:drop-shadow(0 8px 10px rgba(70,45,20,.35))}
 .rec img{display:block;width:100%}
+/* ===== videocasete con la voz ===== */
+.casete{position:relative;pointer-events:auto;width:min(100%,330px);margin:34px auto 0;cursor:pointer;text-align:center;transform:rotate(-1.2deg)}
+.casete svg{display:block;width:100%;filter:drop-shadow(0 6px 7px rgba(0,0,0,.35))}
+.casete .rl{transform-box:fill-box;transform-origin:center;animation:giro 1.8s linear infinite paused}
+.casete.on .rl{animation-play-state:running}
+@keyframes giro{to{transform:rotate(-360deg)}}
+.casete .pk{transform-box:fill-box;transform-origin:center;transition:transform .8s linear}
+.casete .pl{transform:scale(var(--l,1))}
+.casete .pr{transform:scale(var(--rr,.58))}
+.casete small{display:block;margin-top:8px;font:.72rem var(--mono);color:var(--marron)}
 .nota{position:relative;z-index:1;width:min(310px,80%);margin:150px auto 140px;transform:rotate(-2deg);filter:drop-shadow(0 10px 12px rgba(70,45,20,.3))}
 .nota>img{display:block;width:100%}
 .nota .in{position:absolute;left:11%;right:10%;top:40%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#4a4325}
@@ -74,6 +84,14 @@ body{margin:0;min-height:100%;font:16px/1.5 var(--mono);color:var(--marron);back
 .nota code{pointer-events:auto;user-select:all;display:block;max-width:100%;padding:7px 8px;background:rgba(255,255,255,.55);border:1px dashed rgba(74,67,37,.5);font:700 .82rem var(--mono);word-break:break-all}
 .nota button{pointer-events:auto;font:700 .75rem var(--mono);color:#fbf6d8;background:#4a4325;border:0;border-radius:999px;padding:.5em 1.3em;cursor:pointer}
 #mu{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;padding:10px;border-radius:50%;border:1.5px solid var(--marron);background:var(--blanco);color:var(--marron);cursor:pointer;display:none}
+/* ===== pantalla final ===== */
+#adios{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--blanco);opacity:0;pointer-events:none;transition:opacity 1.2s}
+#adios.on{opacity:1;pointer-events:auto}
+#adios>div{transition:opacity 1.2s}
+#adios.off>div{opacity:0}
+#adios .f1{margin:0;font:500 clamp(2.6rem,12vw,4rem)/1.05 var(--serif);color:var(--rojo)}
+#adios .f2{margin:6px 0 0;font:500 clamp(2.6rem,12vw,4rem)/1.05 var(--serif);color:var(--rojo)}
+#adios .f3{margin:22px 0 0;font:500 1.35rem/1 var(--mano);color:var(--tinta)}
 button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -87,7 +105,7 @@ button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
 </defs></svg>
 
 <main id="paquete" role="button" tabindex="0" aria-label="Abrir el paquete">
-  <h1>te llegó un paquete</h1>
+  <h1>te llego un paquete</h1>
   <div class="caja">
     <img src="caja.png" alt="">
     <div class="label"><div class="lh">PAQUETE DIGITAL</div>
@@ -105,40 +123,77 @@ button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
   <div id="view">
     <div id="sheet">
       <i class="cinta c1"></i><i class="cinta c2"></i>
-      <div class="sombra"><div class="hoja" id="hoja"><div class="txt" id="txt"></div></div></div>
+      <div class="sombra"><div class="hoja" id="hoja">
+        <div class="txt" id="txt"></div>
+        <div class="casete" id="casete" role="button" tabindex="0" aria-label="Escuchar la carta en mi voz">
+          <svg viewBox="0 0 320 178" aria-hidden="true">
+            <defs><g id="hub">
+              <circle r="12" fill="#ece6d8"/><circle r="8.5" fill="#121214"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8" transform="rotate(60)"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8" transform="rotate(120)"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8" transform="rotate(180)"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8" transform="rotate(240)"/>
+              <rect x="-1.6" y="-8.5" width="3.2" height="5.5" fill="#ece6d8" transform="rotate(300)"/>
+              <circle r="2" fill="#ece6d8"/>
+            </g></defs>
+            <rect x="2" y="2" width="316" height="174" rx="8" fill="#1c1b1f" stroke="#3a393f" stroke-width="2"/>
+            <rect x="16" y="12" width="288" height="62" rx="3" fill="#f1e9d6"/>
+            <rect x="16" y="12" width="288" height="11" rx="3" fill="#9c3d3d"/>
+            <text x="24" y="20.5" font-family="Space Mono,monospace" font-weight="700" font-size="8" fill="#f1e9d6">VHS</text>
+            <text x="296" y="20.5" text-anchor="end" font-family="Space Mono,monospace" font-weight="700" font-size="8" fill="#f1e9d6">T-120</text>
+            <text id="casP" x="160" y="52" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="32" fill="#9c3d3d"></text>
+            <text x="160" y="67" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="#2d3550">mi voz, tu carta</text>
+            <rect x="16" y="77" width="288" height="3" fill="#3a393f"/>
+            <rect id="casB" x="16" y="77" width="0" height="3" fill="#c25b7a"/>
+            <rect x="40" y="86" width="240" height="56" rx="7" fill="#0a0a0c" stroke="#4a4950" stroke-width="1.5"/>
+            <circle class="pk pl" cx="100" cy="114" r="24" fill="#2a1d17" stroke="#3b2a22" stroke-width="1.5"/>
+            <circle class="pk pr" cx="220" cy="114" r="24" fill="#2a1d17" stroke="#3b2a22" stroke-width="1.5"/>
+            <g transform="translate(100 114)"><use class="rl" href="#hub"/></g>
+            <g transform="translate(220 114)"><use class="rl" href="#hub"/></g>
+            <path d="M46 92h228" stroke="#ffffff" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+            <path d="M62 150h196l12 22H50z" fill="#2c2b31"/>
+            <circle cx="84" cy="162" r="3.2" fill="#0a0a0c"/><circle cx="236" cy="162" r="3.2" fill="#0a0a0c"/>
+            <circle cx="10" cy="168" r="3" fill="#0a0a0c"/><circle cx="310" cy="168" r="3" fill="#0a0a0c"/>
+          </svg>
+          <small id="casL">toca para escuchar</small>
+        </div>
+      </div></div>
       <div class="nota"><img src="nota.png" alt="">
         <div class="in"><span class="nt">tu regalo</span><span class="nd">una cuenta de Minecraft</span>
           <code id="key"></code><button id="cp">copiar</button></div></div>
     </div>
   </div>
-  <div id="pista">haz scroll hacia adelante o desliza hacia arriba para acercarte<button id="acerca">o toca aquí</button></div>
+  <div id="pista">haz scroll hacia adelante o desliza hacia arriba para acercarte<button id="acerca">o toca aqui</button></div>
   <div id="spacer"></div>
 </div>
-<button id="mu" aria-label="Silenciar música"></button>
+<button id="mu" aria-label="Silenciar musica"></button>
 <audio id="au" loop preload="auto"></audio>
+<div id="adios"><div><p class="f1">feliz cumpleaños</p><p class="f2" id="adiosP"></p><p class="f3">pasala muy bien hoy</p></div></div>
 
 <script>
-/* ====== EDITA AQUÍ ====== */
+/* ====== EDITA AQUI ====== */
 const CONFIG = {
-  cancion: "cancion.mp3",    // tu canción
-  muffle: 650,               // más bajo = más apagada (300 muy sorda, 2000 casi normal)
+  cancion: "cancion.mp3",    // tu cancion
+  voz: "voz.mp3",            // tu voz leyendo la carta
+  muffle: 650,               // mas bajo = mas apagada (300 muy sorda, 2000 casi normal)
   volumen: 0.5,              // de 0 a 1
-  key: "PEGA-AQUI-LA-KEY",   // la key de Minecraft
+  key: "2DYYF-JT4MJ-YMQPD-G3RD2-HRW7Z", // sss
   para: "Mandyy", de: "David",
   recortes: []               // fotos PNG recortadas, ej: ["recorte1.png", "recorte2.png"]
 };
 const CARTA = `
-hola amor, feliz cumpleaños. felices dieciocho, qué locura no?
+hola amor, feliz cumpleaños. felices dieciocho, que locura no?
 
-primero que nada, espero que hoy sea un gran día para ti. que la pases genial, mejor que cualquier otro día, porque es tu día especial y mereces que sea un día muy bonito
+primero que nada, espero que hoy sea un gran dia para ti. que la pases genial, mejor que cualquier otro dia, porque es tu dia especial y mereces que sea un dia muy bonito
 
-también quiero que sepas que te amo muchísimo, en serio. me hace muy feliz poder acompañarte en este cumpleaños. sé que desde que nos conocemos no había podido acompañarte en ninguno, así que de verdad me hace mucha ilusión poder estar contigo en este
+tambien quiero que sepas que te amo muchisimo, en serio. me hace muy feliz poder acompañarte en este cumpleaños. se que desde que nos conocemos no habia podido acompañarte en ninguno, asi que de verdad me hace mucha ilusion poder estar contigo en este
 
-te tenía una página y todo preparada, pero realmente no pude terminarla. el tiempo libre no me dio y lo siento mucho. me avergüenza un poquito no haber podido tenerla lista para hoy, porque de verdad quería darte algo así
+te tenia una pagina y todo preparada, pero realmente no pude terminarla. el tiempo libre no me dio y lo siento mucho. me averguenza un poquito no haber podido tenerla lista para hoy, porque de verdad queria darte algo asi
 
-aun así, y como tampoco quería quedarme con las manos vacías, sí pude conseguirte algo para regalarte. algo pequeño, además de este mensajito también pequeño. pero es algo especial para mí, porque recuerdo que cuando te lo compraste, lo habías hecho pensando en mí. quizá parezca una tontería o quizá pienses que no me fijo en esas cosas, pero sí lo hago. me importa mucho ese tipo de detalles y me pareció algo muy lindo de tu parte. así que quería regalártelo
+aun asi, y como tampoco queria quedarme con las manos vacias, si pude conseguirte algo para regalarte. algo pequeño, ademas de este mensajito tambien pequeño. pero es algo especial para mi, porque recuerdo que cuando te lo compraste, lo habias hecho pensando en mi. quiza parezca una tonteria o quiza pienses que no me fijo en esas cosas, pero si lo hago. me importa mucho ese tipo de detalles y me parecio algo muy lindo de tu parte. asi que queria regalartelo
 
-te amo muchísimo, amor. espero que disfrutes mucho tus dieciocho y que este nuevo año de tu vida venga con muchas cosas bonitas. feliz cumpleaños, mi niña
+te amo muchisimo, amor. espero que disfrutes mucho tus dieciocho y que este nuevo año de tu vida venga con muchas cosas bonitas. feliz cumpleaños, mi niña
 `;
 /* ========================= */
 
@@ -149,6 +204,7 @@ let abierto = false, listo = false, Z = 1, H = 1, VH = 1, fr = 0, ctx, gain;
 
 /* contenido */
 $("#para").textContent = CONFIG.para; $("#de").textContent = CONFIG.de; $("#key").textContent = CONFIG.key;
+$("#casP").textContent = "para " + CONFIG.para; $("#adiosP").textContent = "amor";
 $("#txt").innerHTML = CARTA.trim().split(/\n\s*\n/).map((p, i) => `<p class="${i ? "" : "first"}">${p.trim()}</p>`).join("");
 CONFIG.recortes.forEach((src, i) => { const d = document.createElement("div"), w = 150 + R() * 70;
   d.className = "rec"; d.style.cssText = `width:${w}px;top:${6 + i * (78 / CONFIG.recortes.length)}%;${i % 2 ? "right" : "left"}:${-w * .45}px;--r:${(R() * 24 - 12).toFixed(1)}deg`;
@@ -164,7 +220,7 @@ function rasgar(el) { const w = el.offsetWidth, h = el.offsetHeight, p = [];
   for (let y = h; y >= 0; y -= 40) p.push([R() * 5, y]);
   el.style.clipPath = "polygon(" + p.map(q => q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px").join(",") + ")" }
 
-/* música apagada: se prepara al tocar el paquete y solo sube al abrir la carta */
+/* musica apagada: se prepara al tocar el paquete y solo sube al abrir la carta */
 function preparaAudio() { au.src = CONFIG.cancion;
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); const f = ctx.createBiquadFilter(); gain = ctx.createGain();
     f.type = "lowpass"; f.frequency.value = CONFIG.muffle; f.Q.value = .7; gain.gain.value = 0;
@@ -205,10 +261,30 @@ function abrir() { if (abierto) return; abierto = true; const p = $("#paquete"),
 $("#paquete").onclick = abrir;
 $("#paquete").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir() } };
 
-/* copiar key */
+/* videocasete: tu voz leyendo la carta (la musica baja mientras suena) */
+const vozEl = new Audio(CONFIG.voz); vozEl.preload = "metadata";
+function bajarMusica(on) { const v = on ? CONFIG.volumen * .2 : CONFIG.volumen;
+  if (ctx && gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime); gain.gain.linearRampToValueAtTime(v, ctx.currentTime + 1) }
+  else au.volume = v }
+function estadoCas(on) { $("#casete").classList.toggle("on", on); $("#casL").textContent = on ? "toca para pausar" : "toca para escuchar"; bajarMusica(on) }
+function alternaVoz() { if (vozEl.paused) vozEl.play().then(() => estadoCas(true)).catch(() => {}); else { vozEl.pause(); estadoCas(false) } }
+$("#casete").onclick = alternaVoz;
+$("#casete").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternaVoz() } };
+vozEl.onended = () => estadoCas(false);
+vozEl.ontimeupdate = () => { const k = vozEl.duration ? vozEl.currentTime / vozEl.duration : 0, c = $("#casete");
+  $("#casB").setAttribute("width", (288 * k).toFixed(1)); c.style.setProperty("--l", (1 - .42 * k).toFixed(3)); c.style.setProperty("--rr", (.58 + .42 * k).toFixed(3)) };
+
+/* copiar key y pantalla final */
+let cerrada = false;
+function terminar() { if (cerrada) return; cerrada = true; vozEl.pause();
+  if (ctx && gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime); gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 2.5) } else au.volume = 0;
+  $("#adios").classList.add("on");
+  setTimeout(() => $("#adios").classList.add("off"), 5500);
+  setTimeout(() => { au.pause(); window.close(); location.replace("about:blank") }, 7000) }
 $("#cp").onclick = async () => { const b = $("#cp");
-  try { await navigator.clipboard.writeText(CONFIG.key); b.textContent = "copiada" }
-  catch (e) { const g = document.createRange(); g.selectNodeContents($("#key")); getSelection().removeAllRanges(); getSelection().addRange(g); b.textContent = "cópiala del recuadro" } };
+  try { await navigator.clipboard.writeText(CONFIG.key); b.textContent = "copiada"; terminar() }
+  catch (e) { const g = document.createRange(); g.selectNodeContents($("#key")); getSelection().removeAllRanges(); getSelection().addRange(g); b.textContent = "copiala del recuadro" } };
+document.addEventListener("copy", () => { if (getSelection().toString().includes(CONFIG.key)) terminar() });
 
 medir(); if (document.fonts) document.fonts.ready.then(medir);
 </script>
